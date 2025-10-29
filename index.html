@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Romantic Reveal 💖</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;700&family=Great+Vibes&display=swap');
+
+    body {
+      margin: 0;
+      padding: 0;
+      height: 100vh;
+      background: linear-gradient(135deg, #ffd6e0, #ffe6f2);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      overflow: hidden;
+      text-align: center;
+    }
+
+    .container {
+      position: relative;
+      animation: fadeIn 2s ease-in-out;
+    }
+
+    .text {
+      font-family: 'Poppins', sans-serif;
+      color: #b30059;
+      font-size: 1.5rem;
+      max-width: 700px;
+      line-height: 1.6;
+      margin-top: 20px;
+    }
+
+    .shy-img {
+      width: 200px;
+      animation: float 3s ease-in-out infinite;
+    }
+
+    .batman {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      animation: fadeIn 1.5s ease-in-out;
+    }
+
+    .batman img {
+      width: 300px;
+      filter: drop-shadow(0px 0px 25px rgba(255, 105, 180, 0.8));
+      animation: popIn 1.2s ease;
+    }
+
+    .batman h1 {
+      font-family: 'Poppins', sans-serif;
+      font-weight: 700;
+      font-size: 3rem;
+      color: #ff1a75;
+      letter-spacing: 3px;
+      text-shadow: 2px 2px 15px rgba(255, 51, 119, 0.6);
+      margin-bottom: 20px;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+
+    @keyframes popIn {
+      0% { transform: scale(0); opacity: 0; }
+      80% { transform: scale(1.1); opacity: 1; }
+      100% { transform: scale(1); }
+    }
+
+    /* Floating hearts */
+    .heart {
+      position: absolute;
+      width: 15px;
+      height: 15px;
+      background-color: #ff80bf;
+      transform: rotate(45deg);
+      animation: floatHearts 6s linear infinite;
+      opacity: 0.8;
+    }
+
+    .heart::before,
+    .heart::after {
+      content: '';
+      position: absolute;
+      width: 15px;
+      height: 15px;
+      background-color: #ff80bf;
+      border-radius: 50%;
+    }
+
+    .heart::before {
+      top: -7px;
+      left: 0;
+    }
+
+    .heart::after {
+      top: 0;
+      left: -7px;
+    }
+
+    @keyframes floatHearts {
+      0% {
+        transform: translateY(0) rotate(45deg);
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(-700px) rotate(45deg);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Shy Phase -->
+  <div class="container" id="shy-phase">
+    <img src="shy.png" alt="Shy Character" class="shy-img" />
+    <div class="text">From so long I wanted to tell you that... but I didn’t have the confidence to say it.  
+      <br>But now, I think I should tell you 💖</div>
+  </div>
+
+  <!-- Batman Phase -->
+  <div class="batman" id="batman-phase">
+    <h1>I AM BATMAN</h1>
+    <img src="images.jfif" alt="Batman">
+  </div>
+
+  <script>
+    // Floating hearts background
+    function createHeart() {
+      const heart = document.createElement("div");
+      heart.classList.add("heart");
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.animationDuration = Math.random() * 3 + 3 + "s";
+      document.body.appendChild(heart);
+      setTimeout(() => heart.remove(), 6000);
+    }
+    setInterval(createHeart, 300);
+
+    // Switch from shy to batman phase
+    setTimeout(() => {
+      document.getElementById("shy-phase").style.display = "none";
+      document.getElementById("batman-phase").style.display = "flex";
+    }, 10000);
+  </script>
+
+</body>
+</html>
